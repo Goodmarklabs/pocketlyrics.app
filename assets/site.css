@@ -56,7 +56,10 @@
     --cta-muted: #C9C2D6;
   }
 }
-/* App screenshots and store badges are always shown as they are: never filtered or dimmed. */
+/* App screenshots and store badges are always shown as they are: never filtered or dimmed. Samsung
+   Internet's dark mode still darkens photos and inverts SVG drawings on its own, which CSS can't undo:
+   so the screenshots are redrawn on a canvas (assets/phones.js), which it leaves alone, and the App
+   Store badge is a PNG made from Apple's SVG. */
 .phone img, .store-badge img { filter: none; opacity: 1; mix-blend-mode: normal; }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -139,15 +142,14 @@ p { margin: 0 0 1em; }
 
 /* Phone frame around real app screenshots */
 .phone { position: relative; width: 100%; max-width: 300px; margin: 0 auto; padding: 9px; border-radius: 46px; background: #1F2027; box-shadow: 0 1px 0 1px var(--frame-edge) inset, 0 30px 60px -20px rgba(31, 32, 39, 0.35), 0 12px 24px -12px rgba(31, 32, 39, 0.25); }
-.phone::before { content: ""; position: absolute; top: calc(9px + 2.6%); left: 50%; width: 28%; height: 0; padding-top: 7.2%; transform: translateX(-50%); border-radius: 999px; background: #1F2027; z-index: 1; }
-/* The screenshots have no status bar, so a cream strip above each one holds the camera notch. */
-.phone picture { display: block; border-radius: 37px; overflow: hidden; background: var(--screen); padding-top: 12%; }
-.phone img { width: 100%; height: auto; } /* shape comes from each image's width and height */
-/* A screenshot taken with a sheet open has the screen dimmed behind it; its strip takes the
-   screenshot's own dimmed top colour (sampled from capo-780.jpg) so the two match. */
-.phone-dimmed picture { background: #ADABAA; }
+/* Each screenshot fills the screen right to its top edge, with a small camera dot over it. The
+   cream background only shows while a screenshot loads. */
+.phone picture { position: relative; display: block; border-radius: 37px; overflow: hidden; background: var(--screen); }
+.phone picture::after { content: ""; position: absolute; top: 0; left: 50%; margin-top: 2.2%; width: 3.6%; aspect-ratio: 1; transform: translateX(-50%); border-radius: 50%; background: #1F2027; z-index: 1; }
+/* The Chords screenshot starts with chord chips at its very top, where the dot would sit on one. */
+.phone-no-camera picture::after { content: none; }
+.phone img, .phone canvas { display: block; width: 100%; height: auto; } /* shape comes from each image's width and height */
 .phone-sm { max-width: 240px; padding: 7px; border-radius: 38px; }
-.phone-sm::before { top: calc(7px + 2.6%); }
 .phone-sm picture { border-radius: 31px; }
 
 /* Hero */
@@ -162,10 +164,10 @@ p { margin: 0 0 1em; }
 .hero-phones { grid-area: phones; }
 
 /* Both hero phones are the same size: each screen box has the song screenshot's shape
-   (390 x 844); the slightly shorter Detect screenshot sits at the bottom of its box, with the
-   cream screen colour above it. They are tilted as a mirrored pair, the song phone a little to
+   (390 x 844); the slightly shorter Detect screenshot fills its box from the top, its sides
+   trimmed a little. They are tilted as a mirrored pair, the song phone a little to
    the left and the Detect phone a little to the right, level with each other. */
-.hero-phones .phone img { aspect-ratio: 390 / 844; object-fit: contain; object-position: 50% 100%; }
+.hero-phones .phone img { aspect-ratio: 390 / 844; object-fit: cover; object-position: 50% 0; }
 
 /* Phones and tablets: the app on the first screen. Headline, then the two phones side by side,
    then the store badges; the paragraph follows below. */
@@ -180,7 +182,6 @@ p { margin: 0 0 1em; }
   .hero-phones { --pw: min(44vw, 240px); --overlap: calc(var(--pw) * 0.04);
     display: flex; justify-content: center; align-items: center; margin: 1.1rem 0 1.2rem; }
   .hero-phones .phone { width: var(--pw); max-width: none; margin: 0; flex: none; padding: 6px; border-radius: 30px; }
-  .hero-phones .phone::before { top: calc(6px + 2.6%); }
   .hero-phones .phone picture { border-radius: 24px; }
   .hero-phones .phone:first-child { position: relative; z-index: 1; transform: rotate(-4deg); }
   .hero-phones .phone + .phone { position: relative; z-index: 0; margin-left: calc(var(--overlap) * -1); transform: rotate(4deg); }
@@ -259,7 +260,6 @@ p { margin: 0 0 1em; }
   .showcase .shots-pair { gap: 0.75rem; }
   .showcase .shots-pair .phone { width: min(44vw, 240px); max-width: none; margin: 0; flex: none; padding: 6px; border-radius: 30px; }
   .showcase .shots-pair .phone + .phone { display: block; }
-  .showcase .shots-pair .phone::before { top: calc(6px + 2.6%); }
   .showcase .shots-pair .phone picture { border-radius: 24px; }
 }
 @media (min-width: 52rem) {
