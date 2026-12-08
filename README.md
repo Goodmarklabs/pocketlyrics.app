@@ -1,7 +1,7 @@
 # pocketlyrics.app
 
 The Pocket Lyrics product website, served by GitHub Pages from `main` with the custom domain in `CNAME`.
-Plain HTML and CSS: no build step, no analytics, cookies or trackers. There are two small scripts: `assets/video.js` swaps the home page video's poster for the youtube-nocookie.com player when someone presses play (nothing loads from YouTube before then), and `assets/phones.js` redraws each phone screenshot on a canvas that looks exactly like the image (bottom corners rounded in the canvas itself) once it has loaded, because Samsung Internet's dark mode darkens photos but leaves canvases alone (without JavaScript the images show as they are). Fonts (Inter, SIL OFL) are self-hosted.
+Plain HTML and CSS: no build step, no analytics, cookies or trackers. There are two small scripts: `assets/video.js` swaps the home page video's poster for the youtube-nocookie.com player when someone presses play (nothing loads from YouTube before then), and `assets/phones.js` redraws each phone's screen, the cream strip at the top and the screenshot, on one canvas that looks exactly like the original (corners rounded in the canvas itself) once the screenshot has loaded, because Samsung Internet's dark mode darkens photos and plain background colours but leaves canvases alone (without JavaScript the images and the CSS strip show as they are). Fonts (Inter, SIL OFL) are self-hosted.
 
 ## Pages
 
