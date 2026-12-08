@@ -56,7 +56,10 @@
     --cta-muted: #C9C2D6;
   }
 }
-/* App screenshots and store badges are always shown as they are: never filtered or dimmed. */
+/* App screenshots and store badges are always shown as they are: never filtered or dimmed. Samsung
+   Internet's dark mode still darkens photos and inverts SVG drawings on its own, which CSS can't undo:
+   so the screenshots are redrawn on a canvas (assets/phones.js), which it leaves alone, and the App
+   Store badge is a PNG made from Apple's SVG. */
 .phone img, .store-badge img { filter: none; opacity: 1; mix-blend-mode: normal; }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -143,6 +146,8 @@ p { margin: 0 0 1em; }
 /* The screenshots have no status bar, so a cream strip above each one holds the camera notch. */
 .phone picture { display: block; border-radius: 37px; overflow: hidden; background: var(--screen); padding-top: 12%; }
 .phone img { width: 100%; height: auto; } /* shape comes from each image's width and height */
+.phone canvas { display: block; width: 100%; height: auto; } /* the whole screen redrawn by phones.js */
+.phone picture.drawn { padding-top: 0; background: none; } /* the canvas draws the strip itself */
 /* A screenshot taken with a sheet open has the screen dimmed behind it; its strip takes the
    screenshot's own dimmed top colour (sampled from capo-780.jpg) so the two match. */
 .phone-dimmed picture { background: #ADABAA; }
